@@ -1,0 +1,158 @@
+/* --- GRUNDEINSTELLUNGEN --- */
+:root {
+    --a1-red: #eb1923;
+    --footer-bg: #1d1d1d;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+    margin: 0; padding: 0;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    background: #f8f9fa; color: #333;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* --- NAVIGATION --- */
+.top-bar {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    height: 80px; display: flex; align-items: center;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    position: sticky; top: 0; z-index: 999;
+}
+.inner-width { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+.top-bar .inner-width { display: flex; justify-content: space-between; align-items: center; }
+#main-logo { height: 45px; display: block; }
+.main-menu { list-style: none; display: flex; gap: 35px; padding: 0; margin: 0; font-weight: 600; font-size: 16px; cursor: pointer; }
+.main-menu li { border-bottom: 2px solid transparent; transition: all 0.2s ease; padding-bottom: 5px; }
+.main-menu li:hover { color: var(--a1-red); border-bottom: 2px solid var(--a1-red); }
+.header-links a { text-decoration: none; color: #333; font-size: 14px; margin-left: 25px; font-weight: 600; transition: color 0.2s; }
+.header-links a:hover { color: var(--a1-red); }
+
+/* --- HERO (FINALER FIX FÜR DAS KLEBEN) --- */
+.hero-section { 
+    min-height: 100vh; /* Volle Bildschirmhöhe */
+    display: flex; 
+    /* DAS IST DIE LÖSUNG: Zentriert den Inhalt vertikal */
+    justify-content: center;
+    align-items: center; 
+    /* Kein riesiges Padding mehr nötig */
+    padding: 0;
+    overflow: hidden; 
+}
+
+.flex-container { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+.content-left { flex: 1; max-width: 550px; padding-right: 40px; }
+.badge { background: #ffeaea; color: var(--a1-red); padding: 8px 12px; border-radius: 4px; font-weight: 700; font-size: 12px; display: inline-block; margin-bottom: 20px; }
+h1 { font-size: clamp(40px, 6vw, 72px); margin: 0 0 20px 0; line-height: 1.0; color: #1a1a1a; letter-spacing: -2px; font-weight: 800; }
+.subtext { font-size: clamp(18px, 2vw, 20px); color: #555; margin-bottom: 35px; line-height: 1.5; font-weight: 300; }
+
+/* Preis */
+.price-wrapper { margin-bottom: 30px; }
+.old-price { display: block; font-size: 16px; color: #999; text-decoration: line-through; font-weight: 600; }
+.big-price { font-size: clamp(50px, 5vw, 65px); font-weight: 800; color: var(--a1-red); margin-right: 8px; letter-spacing: -2px; line-height: 1; }
+.small-text { font-size: 18px; color: #444; font-weight: 500; }
+.check-list { list-style: none; padding: 0; margin-bottom: 30px; font-size: 18px; font-weight: 500; }
+.check-list li { margin-bottom: 12px; }
+
+/* Buttons */
+.cta-wrapper { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.a1-button { background: var(--a1-red); color: white; text-decoration: none; font-size: 20px; font-weight: 700; padding: 18px 50px; border-radius: 50px; display: inline-block; box-shadow: 0 10px 20px rgba(235, 25, 35, 0.3); transition: transform 0.2s ease; }
+.a1-button:hover { transform: scale(1.05); background: #cc0000; }
+.micro-trust { font-size: 13px; color: #666; font-weight: 500; }
+.secondary-link { font-size: 14px; color: #888; text-decoration: none; font-weight: 600; border-bottom: 1px solid #ccc; padding-bottom: 2px; margin-left: 15px; }
+.tiny-legal { font-size: 12px; color: #999; margin-top: 30px; max-width: 400px; line-height: 1.4; }
+
+/* --- 3D MODELL STYLING --- */
+.content-right { flex: 1; display: flex; justify-content: center; position: relative; padding-top: 20px; }
+
+.model-3d {
+    width: 100%; 
+    max-width: 400px; 
+    height: 550px; 
+    filter: drop-shadow(0 20px 40px rgba(0,0,0,0.3));
+    --poster-color: transparent; /* Verhindert grauen Hintergrund */
+    background-color: transparent; /* Sicher ist sicher */
+}
+.gratis-bubble {
+    position: absolute; top: 0px; right: 40px; background: var(--a1-red); color: white; width: 110px; height: 110px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-weight: 900; font-size: 20px; transform: rotate(15deg); box-shadow: 0 5px 15px rgba(0,0,0,0.2); z-index: 10; animation: pulsieren 2s infinite; pointer-events: none;
+}
+
+/* --- TRUST BAR --- */
+.trust-bar { background: white; padding: 50px 0; border-top: 1px solid #eee; }
+.grid-3 { display: flex; justify-content: space-between; gap: 40px; }
+.trust-item { flex: 1; text-align: center; padding: 20px; transition: transform 0.3s; }
+.trust-item:hover { transform: translateY(-5px); }
+.trust-item .icon { font-size: 40px; display: block; margin-bottom: 15px; }
+.trust-item h3 { margin: 0 0 10px 0; color: var(--a1-red); font-size: 20px; }
+.trust-item p { color: #666; margin: 0; }
+
+/* --- FAQ --- */
+.details-section { padding: 80px 0; background: #f8f9fa; scroll-margin-top: 80px; }
+.details-section h2 { text-align: center; font-size: 35px; margin-bottom: 40px; }
+.faq-container { max-width: 800px; margin: 0 auto; }
+
+details { 
+    background: white; 
+    margin-bottom: 20px; 
+    border-radius: 12px; 
+    box-shadow: 0 4px 10px rgba(0,0,0,0.03); 
+    overflow: hidden; 
+}
+summary { 
+    padding: 25px 30px; 
+    font-weight: 700; 
+    cursor: pointer; 
+    list-style: none; 
+    position: relative; 
+    font-size: 19px; 
+}
+summary::after { content: '+'; position: absolute; right: 30px; color: var(--a1-red); font-size: 24px; font-weight: 300; }
+details[open] summary::after { transform: rotate(45deg); }
+details p { 
+    padding: 0 30px 30px 30px; 
+    margin: 0; 
+    color: #555; 
+    line-height: 1.6; 
+    font-size: 16px;
+    border-top: 1px solid #f5f5f5; 
+}
+
+/* --- FOOTER --- */
+.new-footer { background-color: var(--footer-bg); color: #999; padding: 60px 0; text-align: center; font-size: 14px; }
+.footer-container { display: flex; flex-direction: column; align-items: center; gap: 40px; }
+.footer-socials { display: flex; gap: 15px; }
+.social-icon { width: 40px; height: 40px; background: #444; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; transition: background 0.3s; }
+.social-icon:hover { background: white; color: var(--footer-bg); }
+.social-icon svg { display: block; }
+.footer-apps p { margin-bottom: 20px; color: #ccc; }
+.app-buttons { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
+.store-btn { border: 1px solid #666; color: white; padding: 10px 20px; border-radius: 5px; text-decoration: none; font-size: 13px; display: inline-flex; align-items: center; gap: 10px; transition: border-color 0.3s; }
+.store-btn:hover { border-color: white; }
+.footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 25px; }
+.footer-links a { color: #999; text-decoration: none; transition: color 0.2s; }
+.footer-links a:hover { color: white; }
+.footer-copyright { color: #666; font-size: 12px; margin-top: 20px; }
+
+/* --- ANIMATIONEN --- */
+.fade-in { opacity: 0; transform: translateY(20px); animation: fadeUp 0.8s ease-out forwards; }
+.delay-1 { animation-delay: 0.1s; } .delay-2 { animation-delay: 0.2s; } .delay-3 { animation-delay: 0.3s; }
+.delay-4 { animation-delay: 0.4s; } .delay-5 { animation-delay: 0.5s; }
+@keyframes pulsieren { 0% { transform: rotate(15deg) scale(1); } 50% { transform: rotate(15deg) scale(1.1); } 100% { transform: rotate(15deg) scale(1); } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Mobile */
+@media (max-width: 900px) {
+    .main-menu, .header-links { display: none; }
+    .inner-width { flex-direction: column; text-align: center; padding: 0 20px; }
+    .flex-container { flex-direction: column-reverse; }
+    .content-left { padding: 0; margin-top: 30px; }
+    .model-3d { width: 100%; height: 350px; } 
+    .cta-wrapper { align-items: center; } .secondary-link { margin-left: 0; }
+    .grid-3 { flex-direction: column; gap: 20px; }
+    .footer-links { flex-direction: column; gap: 15px; }
+    .gratis-bubble { animation: none; right: 0; width: 90px; height: 90px; font-size: 16px; }
+}
